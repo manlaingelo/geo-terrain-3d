@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-white antialiased;
+  }
+}
+
+/* Custom Range Input Styling */
+input[type='range']::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-emerald-500 rounded-full border-2 border-black shadow-lg cursor-pointer transition-transform active:scale-125;
+}
+
+input[type='range']::-moz-range-thumb {
+  @apply w-4 h-4 bg-emerald-500 rounded-full border-2 border-black shadow-lg cursor-pointer transition-transform active:scale-125;
+}
+
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+}
+
+.backdrop-blur-2xl {
+  backdrop-filter: blur(40px);
+}

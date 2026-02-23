@@ -1,0 +1,5 @@
+{
+  "name": "GeoTerrain 3D",
+  "description": "A 3D geographic terrain visualizer built with Three.js and React, re-implementing three-geo functionality with TypeScript.",
+  "requestFramePermissions": ["geolocation"]
+}

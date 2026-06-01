@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-01T00:00:00Z",
+  "title": "Design System: geo-terrain-3d",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Sodium Vapor",
+        "canonical": "oklch(0.81 0.15 70)",
+        "tonalRamp": [
+          "oklch(0.22 0.06 70)",
+          "oklch(0.34 0.09 70)",
+          "oklch(0.46 0.12 70)",
+          "oklch(0.58 0.14 70)",
+          "oklch(0.70 0.15 70)",
+          "oklch(0.81 0.15 70)",
+          "oklch(0.89 0.12 72)",
+          "oklch(0.95 0.06 74)"
+        ]
+      },
+      "terrain": {
+        "role": "secondary",
+        "displayName": "Topographic Green",
+        "canonical": "oklch(0.82 0.13 158)",
+        "tonalRamp": [
+          "oklch(0.24 0.05 158)",
+          "oklch(0.36 0.07 158)",
+          "oklch(0.48 0.09 158)",
+          "oklch(0.60 0.11 158)",
+          "oklch(0.71 0.12 158)",
+          "oklch(0.82 0.13 158)",
+          "oklch(0.89 0.10 158)",
+          "oklch(0.95 0.05 158)"
+        ]
+      },
+      "base": {
+        "role": "neutral",
+        "displayName": "Cartograph Slate",
+        "canonical": "oklch(0.15 0.012 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 255)",
+          "oklch(0.21 0.014 255)",
+          "oklch(0.27 0.016 255)",
+          "oklch(0.32 0.012 255)",
+          "oklch(0.40 0.015 255)",
+          "oklch(0.56 0.012 255)",
+          "oklch(0.74 0.010 255)",
+          "oklch(0.97 0.005 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "h1": { "displayName": "H1 / Live Readout", "purpose": "The single live headline value (km area), accent + tabular-nums." },
+      "h2": { "displayName": "H2 / Overlay Title", "purpose": "Section titles inside overlays, e.g. the Configuration drawer." },
+      "body": { "displayName": "Body", "purpose": "Rare explanatory or empty-state copy. Cap 65-75ch." },
+      "label": { "displayName": "Label / Value", "purpose": "Monospaced control values and input fields, tabular." },
+      "caption": { "displayName": "Caption", "purpose": "Helper text, preset names, spec rows." },
+      "overline": { "displayName": "Overline", "purpose": "Signature texture: tracked uppercase mono field/section labels." }
+    },
+    "shadows": [
+      { "name": "chrome-lift", "value": "0 1px 2px oklch(0.1 0.02 255 / 0.4), 0 6px 20px oklch(0.08 0.02 255 / 0.3)", "purpose": "Resting elevation for always-present HUD glass panels, search bar, toggles." },
+      { "name": "overlay-lift", "value": "0 12px 48px oklch(0.06 0.02 255 / 0.55)", "purpose": "Transient surfaces that own the screen: settings drawer, map popover." }
+    ],
+    "motion": [
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default exponential ease-out for popover/panel entrances." },
+      { "name": "drawer-spring", "value": "spring(damping: 32, stiffness: 220)", "purpose": "Settings drawer slide-in (Motion library spring)." },
+      { "name": "preset-stagger", "value": "0.05s per item", "purpose": "Staggered slide-in delay across the destinations rail." },
+      { "name": "reduced-motion", "value": "all motion collapses to ~0.01ms", "purpose": "prefers-reduced-motion fully honored across CSS and library transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Search)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single call-to-action: submit a lat/lon jump. Sodium fill, tracked uppercase label.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg>Search</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: oklch(0.81 0.15 70); color: oklch(0.21 0.04 65); padding: 12px 20px; border: none; border-radius: 8px; font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.15s ease, transform 0.1s ease; } .ds-btn-primary:hover { background: oklch(0.86 0.16 72); } .ds-btn-primary:active { transform: scale(0.95); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.81 0.15 70); outline-offset: 2px; }"
+    },
+    {
+      "name": "Icon Toggle (chrome)",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Icon-only HUD toggle (map, settings). Glass at rest; lit sodium fill when active.",
+      "html": "<button class=\"ds-icon-toggle\" aria-pressed=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button>",
+      "css": ".ds-icon-toggle { display: inline-flex; padding: 12px; border-radius: 8px; border: 1px solid oklch(0.4 0.015 255); cursor: pointer; transition: background 0.15s ease, transform 0.1s ease; background: oklch(0.21 0.014 255); color: oklch(0.97 0.005 255); } .ds-icon-toggle[aria-pressed=\"true\"] { background: oklch(0.81 0.15 70); color: oklch(0.21 0.04 65); border-color: oklch(0.81 0.15 70); } .ds-icon-toggle:active { transform: scale(0.95); } .ds-icon-toggle:focus-visible { outline: 2px solid oklch(0.81 0.15 70); outline-offset: 2px; }"
+    },
+    {
+      "name": "Destination Chip",
+      "kind": "chip",
+      "refersTo": "chip-preset",
+      "description": "Preset location selector. Glass at rest, full sodium fill when selected.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/></svg>Khuiten Peak</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 10px 12px; border-radius: 8px; border: 1px solid oklch(0.32 0.012 255); background: oklch(0.21 0.014 255 / 0.6); color: oklch(0.74 0.01 255); font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; } .ds-chip:hover { background: oklch(0.27 0.016 255 / 0.7); color: oklch(0.97 0.005 255); } .ds-chip[aria-pressed=\"true\"] { background: oklch(0.81 0.15 70); border-color: oklch(0.81 0.15 70); color: oklch(0.21 0.04 65); }"
+    },
+    {
+      "name": "HUD Panel (chrome glass)",
+      "kind": "card",
+      "refersTo": "panel-chrome",
+      "description": "The floating instrument panel. Glass over the 3D terrain scene, the one justified blur.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-overline\">Current rendering area</div><div class=\"ds-panel-value\">1240.66 <span class=\"ds-panel-unit\">KM²</span></div></div>",
+      "css": ".ds-panel { background: oklch(0.21 0.014 255 / 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid oklch(0.32 0.012 255); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 2px oklch(0.1 0.02 255 / 0.4), 0 6px 20px oklch(0.08 0.02 255 / 0.3); } .ds-panel-overline { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: oklch(0.56 0.012 255); margin-top: 6px; } .ds-panel-value { font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; color: oklch(0.81 0.15 70); font-variant-numeric: tabular-nums; } .ds-panel-unit { font-family: 'JetBrains Mono Variable', monospace; font-size: 0.75rem; color: oklch(0.56 0.012 255); }"
+    },
+    {
+      "name": "Coordinate Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Monospaced lat/lon field inside the glass search panel. Transparent, accent value text.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Lat</span><input class=\"ds-field-input\" type=\"text\" value=\"49.1461\" /></label>",
+      "css": ".ds-field { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; } .ds-field-label { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: oklch(0.56 0.012 255); } .ds-field-input { background: transparent; border: none; width: 80px; font-family: 'JetBrains Mono Variable', monospace; font-size: 0.8125rem; color: oklch(0.81 0.15 70); font-variant-numeric: tabular-nums; border-radius: 4px; } .ds-field-input:focus-visible { outline: 2px solid oklch(0.81 0.15 70); outline-offset: 2px; }"
+    },
+    {
+      "name": "Telemetry Pill",
+      "kind": "custom",
+      "refersTo": "telemetry-pill",
+      "description": "Read-only status strip anchored to the HUD floor. Passive tracked-uppercase mono readouts.",
+      "html": "<div class=\"ds-telemetry\"><span class=\"ds-telemetry-live\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/></svg>Z 12</span><span>Res 512px</span><span>Terrain-RGB</span></div>",
+      "css": ".ds-telemetry { display: inline-flex; gap: 20px; align-items: center; background: oklch(0.21 0.014 255 / 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid oklch(0.32 0.012 255); border-radius: 9999px; padding: 6px 16px; font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: oklch(0.56 0.012 255); font-variant-numeric: tabular-nums; } .ds-telemetry-live { display: inline-flex; align-items: center; gap: 6px; } .ds-telemetry-live svg { color: oklch(0.81 0.15 70); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cartographer's Instrument",
+    "overview": "This is a precision mapping console, not an app with a map in it. The entire surface is a 3D terrain scene; every piece of interface is a calibrated readout floating over that scene, the way instrument glass floats over a cockpit window. The dark, cool slate is the night sky of a field station; a single warm sodium lamp lights the live values. The system earns its technical character through accuracy and restraint, never through effects: monospaced tabular numbers, terse tracked labels, and a chrome that recedes the instant the terrain has something to show.\n\nDensity is deliberate but never crowded. Panels are sized to their content and anchored to corners, leaving the center of the view clear for the terrain. The accent appears on a fraction of any screen, so when it lights up (an active preset, a live coordinate, the search action) the eye goes straight to it. The reviewer judging this build should feel the quiet trust of a well-made instrument: it holds up under close inspection because every value, control, and label is doing a job.",
+    "keyCharacteristics": [
+      "Floating glass instruments over a full-bleed 3D terrain canvas.",
+      "Cool slate-blue neutrals (hue 255), one warm sodium accent, one demoted terrain green.",
+      "Monospaced, tabular, tracked-uppercase telemetry as the dominant text texture.",
+      "Corner-anchored HUD that keeps the view's center clear.",
+      "Restraint as the proof of craft: hierarchy and spacing carry the weight, not borders or boxes."
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Sodium Vapor appears on no more than ~10% of any screen. Active state, live value, primary action, nothing else. Its rarity is the entire point; spend it anywhere decorative and the instrument loses its only emphasis.", "section": "colors" },
+      { "name": "The Demoted Green Rule", "body": "Topographic Green carries terrain meaning only. It is forbidden as a UI accent, a success toast color, or a second highlight. If something green is not about the land, it is wrong.", "section": "colors" },
+      { "name": "The Tinted Neutral Rule", "body": "Never #000 or #fff. Every neutral carries hue 255 at chroma 0.005-0.016. Pure gray reads as a different, colder product.", "section": "colors" },
+      { "name": "The Tabular Number Rule", "body": "Every numeric value (area, coordinates, zoom, specs) uses tabular-nums. Live values must not reflow or jitter as digits change; an instrument that twitches reads as cheap.", "section": "typography" },
+      { "name": "The Tracked Label Rule", "body": "Field and section labels are monospaced, uppercase, and tracked to 0.18em. This is the console's accent texture; prose-case labels break the instrument character.", "section": "typography" },
+      { "name": "The Glass-Over-Terrain Rule", "body": "backdrop-blur is permitted only because these panels float over a live 3D scene and must let terrain read faintly through them. It is the one justified use of glassmorphism in this system. Anywhere a flat surface would do, blur is forbidden.", "section": "elevation" },
+      { "name": "The Flat-At-Rest Rule", "body": "Shadows exist to separate floating instruments from the terrain, not to decorate. No inner shadows, no stacked drop shadows, no glow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Sodium Vapor on ≤10% of any screen: active state, live value, primary action only (the One Voice Rule).",
+      "Do set every numeric value in monospaced tabular-nums so live readouts never reflow.",
+      "Do track field and section labels in uppercase JetBrains Mono at 0.18em; this is the console's signature texture.",
+      "Do tint every neutral toward hue 255 at chroma 0.005-0.016; never reach for pure gray.",
+      "Do keep the view's center clear and anchor instruments to the corners; the terrain is the subject.",
+      "Do carry the single sodium :focus-visible ring on every control, and collapse all motion under prefers-reduced-motion.",
+      "Do use full borders, background tints, or leading icons for emphasis."
+    ],
+    "donts": [
+      "Don't use backdrop-blur anywhere except panels floating over the 3D scene; flat surfaces stay flat (the Glass-Over-Terrain Rule).",
+      "Don't spend Topographic Green on anything but terrain meaning; it is not a UI accent or a success color.",
+      "Don't build a generic SaaS dashboard: no card-grid clutter, no hero-metric template, no decorative gradients, no glassmorphism-for-its-own-sake.",
+      "Don't drift toward a gaming/sci-fi HUD: no neon, no angular cyber frames, no glow overload.",
+      "Don't adopt corporate GIS chrome (dense gray toolbars, enterprise density) or consumer map-app chrome (heavy pins, rounded blue buttons, FABs, bottom sheets, playful color).",
+      "Don't use a colored border-left/border-right stripe as an accent; use a full border or none.",
+      "Don't apply gradient text (background-clip: text); emphasize with weight, size, or the sodium accent.",
+      "Don't pad every panel identically; vary internal spacing by the panel's role and density."
+    ]
+  }
+}

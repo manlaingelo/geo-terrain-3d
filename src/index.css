@@ -73,6 +73,14 @@ input[type="range"]::-moz-range-thumb {
   border-color: var(--color-base);
 }
 
+/* Hide scrollbar on the mobile preset strip (still scrollable) ---------- */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Respect reduced-motion across CSS animations + library transitions ---- */
 @media (prefers-reduced-motion: reduce) {
   *,

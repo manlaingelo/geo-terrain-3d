@@ -225,51 +225,57 @@ export default function App() {
           </div>
         </header>
 
-        {/* Presets */}
-        <nav aria-label="Destinations" className="mt-8 flex flex-row flex-wrap md:flex-col gap-1.5 pointer-events-auto w-full md:w-fit">
-          <div className="w-full text-overline font-mono uppercase text-ink-faint mb-1 px-1">
+        {/* Presets — vertical rail on desktop, horizontal scroll strip on mobile */}
+        <nav aria-label="Destinations" className="mt-6 pointer-events-auto w-full md:w-fit">
+          <div className="text-overline font-mono uppercase text-ink-faint mb-2 px-1">
             Destinations
           </div>
-          {PRESETS.map((p, i) => {
-            const active = lat === p.lat && lon === p.lon;
-            return (
-              <motion.button
-                key={p.name}
-                initial={reduce ? false : { opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: reduce ? 0 : i * 0.05 }}
-                onClick={() => applyPreset(p)}
-                aria-pressed={active}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-colors text-caption font-medium whitespace-nowrap ${
-                  active
-                    ? 'bg-signal border-signal text-signal-ink'
-                    : 'bg-surface-1/60 border-line-soft text-ink-muted hover:bg-surface-2/70 hover:text-ink'
-                }`}
-              >
-                <p.icon className="w-3.5 h-3.5" />
-                {p.name}
-              </motion.button>
-            );
-          })}
+          <div className="flex flex-row md:flex-col gap-1.5 overflow-x-auto md:overflow-visible no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+            {PRESETS.map((p, i) => {
+              const active = lat === p.lat && lon === p.lon;
+              return (
+                <motion.button
+                  key={p.name}
+                  initial={reduce ? false : { opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: reduce ? 0 : i * 0.05 }}
+                  onClick={() => applyPreset(p)}
+                  aria-pressed={active}
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-colors text-caption font-medium whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-signal border-signal text-signal-ink'
+                      : 'bg-surface-1/60 border-line-soft text-ink-muted hover:bg-surface-2/70 hover:text-ink'
+                  }`}
+                >
+                  <p.icon className="w-3.5 h-3.5" />
+                  {p.name}
+                </motion.button>
+              );
+            })}
+          </div>
         </nav>
 
-        {/* Main controls */}
-        <div className="mt-auto flex flex-col gap-6 items-center">
-          {!apiKey && (
-            <motion.div
-              initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className={`${chrome} px-5 py-4 rounded-xl max-w-md text-center pointer-events-auto`}
-            >
-              <Info className="w-5 h-5 mx-auto mb-2 text-signal" />
-              <p className="text-body font-semibold">MapTiler integration ready</p>
-              <p className="text-caption text-ink-muted mt-1 leading-relaxed">
-                Add your <span className="text-signal font-mono">VITE_MAPTILER_API_KEY</span> to load high-resolution 3D terrain and satellite imagery.
-              </p>
-            </motion.div>
-          )}
+        {/* Main controls — corner-balanced HUD floor: search centered, telemetry to the right */}
+        <div className="mt-auto grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-end gap-x-4 gap-y-5">
+          {/* spacer keeps the primary action optically centered on desktop */}
+          <div className="hidden md:block" aria-hidden="true" />
 
-          <div className="flex flex-col items-center gap-4 w-full">
+          {/* center: the primary action */}
+          <div className="flex flex-col items-center gap-4">
+            {!apiKey && (
+              <motion.div
+                initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className={`${chrome} px-5 py-4 rounded-xl max-w-md text-center pointer-events-auto`}
+              >
+                <Info className="w-5 h-5 mx-auto mb-2 text-signal" />
+                <p className="text-body font-semibold">MapTiler integration ready</p>
+                <p className="text-caption text-ink-muted mt-1 leading-relaxed">
+                  Add your <span className="text-signal font-mono">VITE_MAPTILER_API_KEY</span> to load high-resolution 3D terrain and satellite imagery.
+                </p>
+              </motion.div>
+            )}
+
             <motion.form
               onSubmit={handleSearch}
               aria-label="Jump to coordinates"
@@ -303,8 +309,11 @@ export default function App() {
                 Search
               </button>
             </motion.form>
+          </div>
 
-            <div className="flex gap-5 text-overline font-mono uppercase text-ink-faint tabular-nums bg-surface-1/50 backdrop-blur-sm px-4 py-1.5 rounded-full border border-line-soft">
+          {/* right: passive telemetry, anchored to the corner */}
+          <div className="flex justify-center md:justify-end pointer-events-none">
+            <div className="flex gap-5 text-overline font-mono uppercase text-ink-faint tabular-nums bg-surface-1/50 backdrop-blur-sm px-4 py-1.5 rounded-full border border-line-soft pointer-events-auto">
               <span className="flex items-center gap-1.5"><Layers className="w-3 h-3 text-signal" /> Z {zoom}</span>
               <span>Res 512px</span>
               <span>Terrain-RGB</span>

@@ -41,7 +41,7 @@ function ChangeView({ center }: { center: [number, number] }) {
 
 export const MapSelector: React.FC<MapSelectorProps> = ({ lat, lon, onChange }) => {
   return (
-    <div className="w-full h-full rounded-xl overflow-hidden border border-white/10">
+    <div className="w-full h-full rounded-xl overflow-hidden border border-line">
       <MapContainer
         // @ts-expect-error
         center={[lat, lon] as any}

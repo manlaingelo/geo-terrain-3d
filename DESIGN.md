@@ -150,11 +150,11 @@ Cartograph Slate, a cool blue-slate ramp (hue ~255) running dark to light. No `#
 - **Ink Faint** (`oklch(0.56 0.012 255)`): Overline labels, passive telemetry, captions, placeholder-weight text.
 
 ### Named Rules
-**The One Voice Rule.** Sodium Vapor appears on no more than ~10% of any screen. Active state, live value, primary action, nothing else. Its rarity is the entire point; spend it anywhere decorative and the instrument loses its only emphasis.
+**The One Voice Rule.** Sodium Vapor appears on no more than ~10% of any screen. Active state, live value, primary action, nothing else. Its rarity is the entire point; spend it anywhere decorative and the instrument loses its only emphasis. *Audit: if a screenshot reads more amber than slate, the rule is already broken.*
 
-**The Demoted Green Rule.** Topographic Green carries terrain meaning only. It is forbidden as a UI accent, a success toast color, or a second highlight. If something green is not *about the land*, it is wrong.
+**The Demoted Green Rule.** Topographic Green carries terrain meaning only. It is forbidden as a UI accent, a success toast color, or a second highlight. If something green is not *about the land*, it is wrong. *Audit: find every green pixel; if one is not reporting terrain, delete it.*
 
-**The Tinted Neutral Rule.** Never `#000` or `#fff`. Every neutral carries hue 255 at chroma 0.005-0.016. Pure gray reads as a different, colder product.
+**The Tinted Neutral Rule.** Never `#000` or `#fff`. Every neutral carries hue 255 at chroma 0.005-0.016. Pure gray reads as a different, colder product. *Audit: drop any neutral into a color picker; hue 0 or chroma 0 means it is wrong.*
 
 ## 3. Typography
 
@@ -164,7 +164,7 @@ Cartograph Slate, a cool blue-slate ramp (hue ~255) running dark to light. No `#
 **Character:** Inter handles the few headline moments and prose; JetBrains Mono carries the instrument's true voice. Numbers, coordinates, units, and tracked-uppercase labels are all monospaced and tabular, so a console of changing values stays mechanically still. The pairing reads as a calibrated readout, not a marketing page.
 
 ### Hierarchy
-- **H1** (Inter, 700, 1.5rem / clamp at hero readout, line-height 1.05, -0.02em): The single live headline value, the km area figure, set with the accent and tabular numerals.
+- **H1** (Inter, 700, 1.5rem, line-height 1.05, -0.02em): The single live headline value, the km area figure, set with the accent and tabular numerals. The scale is fixed rem, not fluid; this is an instrument readout, not a marketing hero.
 - **H2** (Inter, 700, 1.25rem, line-height 1.15, -0.01em): Section titles inside overlays (the Configuration drawer heading).
 - **Body** (Inter, 400-600, 0.875rem, line-height 1.5): The rare sentence of explanatory or empty-state copy. Cap at 65-75ch.
 - **Label** (JetBrains Mono, 500, 0.8125rem, line-height 1.2): Control values and input fields. Coordinate and zoom values, always tabular-nums.
@@ -172,9 +172,9 @@ Cartograph Slate, a cool blue-slate ramp (hue ~255) running dark to light. No `#
 - **Overline** (JetBrains Mono, 400-600, 0.6875rem, line-height 1, **0.18em, uppercase**): The signature label texture. Every field heading, telemetry tag, and section marker ("CURRENT RENDERING AREA", "LOCATION ANALYSIS", "Z 12").
 
 ### Named Rules
-**The Tabular Number Rule.** Every numeric value (area, coordinates, zoom, specs) uses `tabular-nums`. Live values must not reflow or jitter as digits change; an instrument that twitches reads as cheap.
+**The Tabular Number Rule.** Every numeric value (area, coordinates, zoom, specs) uses `tabular-nums`. Live values must not reflow or jitter as digits change; an instrument that twitches reads as cheap. *Audit: pan the map; if the area readout changes width as digits roll, tabular-nums is missing.*
 
-**The Tracked Label Rule.** Field and section labels are monospaced, uppercase, and tracked to 0.18em. This is the console's accent texture; prose-case labels break the instrument character.
+**The Tracked Label Rule.** Field and section labels are monospaced, uppercase, and tracked to 0.18em. This is the console's accent texture; prose-case labels break the instrument character. *Audit: if a field label is sentence-case or set in Inter, it is not wearing the console texture.*
 
 ## 4. Elevation
 
@@ -185,9 +185,9 @@ Surfaces are **flat by default and lifted only by glass**. There is no decorativ
 - **Overlay lift** (`box-shadow: 0 12px 48px oklch(0.06 0.02 255 / 0.55)`): Transient surfaces that own the screen while open: the settings drawer and the map popover.
 
 ### Named Rules
-**The Glass-Over-Terrain Rule.** `backdrop-blur` is permitted *only* because these panels float over a live 3D scene and must let terrain read faintly through them. It is the one justified use of glassmorphism in this system. Anywhere a flat surface would do (a settings list row, a divider, a spec table), blur is forbidden. Glass is a response to the 3D canvas, never a default surface treatment.
+**The Glass-Over-Terrain Rule.** `backdrop-blur` is permitted *only* because these panels float over a live 3D scene and must let terrain read faintly through them. It is the one justified use of glassmorphism in this system. Anywhere a flat surface would do (a settings list row, a divider, a spec table), blur is forbidden. Glass is a response to the 3D canvas, never a default surface treatment. *Audit: if a blurred panel sits over a solid surface instead of the terrain canvas, the blur is decorative and must go.*
 
-**The Flat-At-Rest Rule.** Shadows exist to separate floating instruments from the terrain, not to decorate. No inner shadows, no stacked drop shadows, no glow.
+**The Flat-At-Rest Rule.** Shadows exist to separate floating instruments from the terrain, not to decorate. No inner shadows, no stacked drop shadows, no glow. *Audit: a resting surface carrying more than the two sanctioned shadows is over-lifted.*
 
 ## 5. Components
 
@@ -216,6 +216,9 @@ Surfaces are **flat by default and lifted only by glass**. There is no decorativ
 ### Navigation
 - **Style:** A labeled "Destinations" rail of preset chips, vertical on desktop and a horizontal scroll strip on mobile, introduced by a tracked-uppercase overline. Items animate in with a staggered slide (disabled under reduced motion). Active state is the Sodium Vapor fill described under Chips.
 
+### Info / Empty State
+The "MapTiler integration ready" panel shown when no API key is present. A centered glass chrome panel (max-width ~28rem) leading with a single sodium Info icon, a Body-weight headline, and a Caption line in Ink Muted where the env var name (`VITE_MAPTILER_API_KEY`) is set in Sodium Vapor monospace. It states what is missing and the one action to resolve it, never apologizes, never blocks the view. This is the template for every empty/onboarding state: one icon, one sentence of what, one sentence of how.
+
 ### Telemetry Pill (signature component)
 A pill-shaped (`rounded-full`) Surface-1 strip of passive, monospaced, tracked-uppercase readouts (zoom level, resolution, source format) anchored to the HUD floor. Ink Faint text, a single sodium icon for the live zoom value. It is read-only instrument labeling, the console's status line.
 
@@ -234,7 +237,7 @@ A pill-shaped (`rounded-full`) Surface-1 strip of passive, monospaced, tracked-u
 - **Don't** use `backdrop-blur` anywhere except panels floating over the 3D scene; flat surfaces stay flat (the Glass-Over-Terrain Rule).
 - **Don't** spend Topographic Green on anything but terrain meaning; it is not a UI accent or a success color.
 - **Don't** build a generic SaaS dashboard: no card-grid clutter, no hero-metric template, no decorative gradients, no glassmorphism-for-its-own-sake.
-- **Don't** drift toward a gaming/sci-fi HUD: no neon, no angular cyber frames, no glow, no glow overload.
+- **Don't** drift toward a gaming/sci-fi HUD: no neon, no angular cyber frames, no glow overload.
 - **Don't** adopt corporate GIS chrome (dense gray toolbars, enterprise density) or consumer map-app chrome (heavy pins, rounded blue buttons, FABs, bottom sheets, playful color).
 - **Don't** use a colored `border-left`/`border-right` stripe as an accent; use a full border or none.
 - **Don't** apply gradient text (`background-clip: text`); emphasize with weight, size, or the sodium accent.

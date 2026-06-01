@@ -1,9 +1,3 @@
-import * as THREE from 'three';
-
-export interface GeoOptions {
-  unitsPerMeter?: number;
-}
-
 export interface TileCoords {
   x: number;
   y: number;

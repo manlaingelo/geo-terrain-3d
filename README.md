@@ -14,7 +14,7 @@ geo-terrain-3d is a three.js based geographic visualization library.
 
 ## Getting Started
 
-![preview](./public/image.png)
+![preview](./public/image_v2.png)
 
 ### Installation
 
